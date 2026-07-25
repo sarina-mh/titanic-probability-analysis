@@ -1,42 +1,33 @@
-# Titanic Probability Analysis
+# Titanic Passenger Feature Analysis
 
-Probability distribution analysis and stochastic simulation in R, using Titanic passenger data.
+Statistical analysis and probability distribution fitting on Titanic passenger data, built in R.
 
-## Overview
+## What This Project Does
 
-This project analyzes Titanic passenger features (Age, Fare, ReactionTime) to demonstrate practical applications of probability theory and statistical inference. The analysis covers distribution fitting, parameter estimation, joint probability computation, and stochastic simulation.
+I analyzed Titanic passenger features (Age, Fare, ReactionTime) to understand their underlying probability distributions, fit theoretical models, and estimate how many passengers match specific criteria.
 
-The work is structured around two themed questions that build on each other: the first focuses on distribution analysis and fitting, while the second explores simulation and the memoryless property of exponential distributions.
+The work covers two main areas:
+1. **Distribution analysis** - fitting Normal, Log-Normal, and Exponential distributions to real data
+2. **Stochastic simulation** - simulating Poisson processes from exponential inter-arrival times and demonstrating the memoryless property
 
-## Questions Covered
+## Key Results
 
-### Question 1: Distribution Analysis of Titanic Passenger Features
+- **Age** follows an approximately Normal distribution (mean ~29.9, sd ~14.5)
+- **Fare** follows an approximately Log-normal distribution (meanlog ~2.8, sdlog ~1.4)
+- **ReactionTime** follows an Exponential distribution (rate ~1.0)
+- Joint probability of matching specific criteria (Age in [19,25], Fare in [30,100], RT in [0.05,0.8]) is ~0.02, yielding ~26 expected passengers out of 1309
+- Simulated Poisson process counts match theoretical Poisson distribution
+- Exponential distribution is memoryless: P(X > s+t | X > s) = P(X > t)
 
-- **Marginalization:** Custom binning function to compute marginal distributions from joint data
-- **Visualization:** Bar plots, histograms, and interactive 3D scatter plots using plotly
-- **Distribution Fitting:** QQ-plots comparing features against Normal, Log-Normal, and Exponential distributions
-- **Parameter Estimation:** Estimating distribution parameters (mean, sd, rate) from data
-- **Joint Probability:** Computing probability of a passenger matching specific criteria under independence
-- **Binomial Approximation:** Modeling eligible counts with Binomial distribution and Normal approximation
+## What I Built
 
-### Question 2: Stochastic Simulation and Memoryless Property
-
-- **Poisson Process Simulation:** Custom function to count events from exponential inter-arrival times
-- **Distribution Comparison:** Comparing simulated counts against theoretical Poisson distribution
-- **Memoryless Property:** Demonstrating that exponential distribution has no memory of past waiting time
-
-## Technical Implementation
-
-### Key Functions
+### Custom Functions
 
 **`marginalize(x, k, col_name)`**
 Bins a continuous feature into `k` intervals and computes the probability mass for each bin. Returns a data frame with bin midpoints and probabilities.
 
 **`count_from_exponential(T_horizon, lambda, num_of_simulations)`**
 Simulates event counts within fixed time windows when inter-event times follow an exponential distribution. Uses a while-loop to accumulate waiting times until the time horizon is exceeded.
-
-**`qqexp(v, main)`**
-Generates a QQ-plot comparing observed data against an exponential distribution with estimated rate parameter.
 
 ### Statistical Methods
 
@@ -111,7 +102,6 @@ titanic-probability-analysis/
 │   ├── qq_Fare.png
 │   └── qq_ReactionTime.png
 └── images/                     # Screenshots and reference images
-    └── (placeholder for key visualization screenshots)
 ```
 
 ## Data
@@ -127,27 +117,15 @@ The dataset contains 1302 Titanic passenger records with the following features:
 | Fare | Ticket fare |
 | ReactionTime | Simulated reaction time to the accident |
 
-## Results
-
-The analysis demonstrates:
-
-1. **Age** follows an approximately Normal distribution (mean ~29.9, sd ~14.5)
-2. **Fare** follows an approximately Log-normal distribution (meanlog ~2.8, sdlog ~1.4)
-3. **ReactionTime** follows an Exponential distribution (rate ~1.0)
-4. Joint probability of matching specific criteria (Age in [19,25], Fare in [30,100], RT in [0.05,0.8]) is approximately 0.02, yielding ~26 expected passengers out of 1309
-5. Simulated Poisson process counts match theoretical Poisson distribution
-6. Exponential distribution is memoryless: P(X > s+t | X > s) = P(X > t)
-
 ## Visual Outputs
 
 Running the notebook generates the following visualizations in the `outputs/` directory:
 
-### Question 1 Outputs
+### Distribution Analysis
 
 **3D Scatter Plot (Interactive)**
 - Plotly interactive visualization of Age vs Fare vs ReactionTime
 - Color-coded by ReactionTime using viridis colormap
-- Generated inline in notebook
 
 **Marginal Distribution Bar Plots**
 - `pmf_Age.png` - Binned marginal probability of Age
@@ -164,11 +142,11 @@ Running the notebook generates the following visualizations in the `outputs/` di
 - `qq_Fare.png` - Fare vs Normal, Log-Normal, Exponential (3-panel)
 - `qq_ReactionTime.png` - ReactionTime vs Normal, Log-Normal, Exponential (3-panel)
 
+### Stochastic Simulation
+
 **Binomial Distribution Analysis**
 - Binomial distribution histogram (N=1309, p=0.02)
 - Normal approximation overlay showing fit quality
-
-### Question 2 Outputs
 
 **Poisson vs Exponential Comparison**
 - Side-by-side histograms comparing Poisson samples with exponential-based counts
