@@ -77,7 +77,7 @@ Simulates event counts within fixed time windows when inter-event times follow a
    ```
 2. Open the notebook in Jupyter:
    ```bash
-   jupyter notebook notebooks/EPS-CA4-810103515_2.ipynb
+   jupyter notebook notebooks/titanic-analysis.ipynb
    ```
 3. Run all cells sequentially
 
@@ -90,7 +90,7 @@ titanic-probability-analysis/
 ├── .gitignore
 ├── data.csv                    # Titanic passenger dataset (1302 rows)
 ├── notebooks/
-│   └── EPS-CA4-810103515_2.ipynb   # Main analysis notebook
+│   └── titanic-analysis.ipynb   # Main analysis notebook
 ├── outputs/                    # Generated plots (regenerated when notebook runs)
 │   ├── pmf_Age.png
 │   ├── pmf_Fare.png
