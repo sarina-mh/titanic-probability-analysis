@@ -9,6 +9,9 @@
 # Generated outputs (regenerated when notebook runs)
 outputs/*.png
 
+# Images directory (placeholder for screenshots)
+images/*.png
+
 # OS
 .DS_Store
 Thumbs.db

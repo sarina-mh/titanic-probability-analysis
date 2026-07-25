@@ -100,8 +100,18 @@ titanic-probability-analysis/
 ├── data.csv                    # Titanic passenger dataset (1302 rows)
 ├── notebooks/
 │   └── EPS-CA4-810103515_2.ipynb   # Main analysis notebook
-└── outputs/
-    └── *.png                   # Generated plots (bar plots, histograms, QQ-plots)
+├── outputs/                    # Generated plots (regenerated when notebook runs)
+│   ├── pmf_Age.png
+│   ├── pmf_Fare.png
+│   ├── pmf_ReactionTime.png
+│   ├── hist_Age.png
+│   ├── hist_Fare.png
+│   ├── hist_ReactionTime.png
+│   ├── qq_Age.png
+│   ├── qq_Fare.png
+│   └── qq_ReactionTime.png
+└── images/                     # Screenshots and reference images
+    └── (placeholder for key visualization screenshots)
 ```
 
 ## Data
@@ -127,6 +137,42 @@ The analysis demonstrates:
 4. Joint probability of matching specific criteria (Age in [19,25], Fare in [30,100], RT in [0.05,0.8]) is approximately 0.02, yielding ~26 expected passengers out of 1309
 5. Simulated Poisson process counts match theoretical Poisson distribution
 6. Exponential distribution is memoryless: P(X > s+t | X > s) = P(X > t)
+
+## Visual Outputs
+
+Running the notebook generates the following visualizations in the `outputs/` directory:
+
+### Question 1 Outputs
+
+**3D Scatter Plot (Interactive)**
+- Plotly interactive visualization of Age vs Fare vs ReactionTime
+- Color-coded by ReactionTime using viridis colormap
+- Generated inline in notebook
+
+**Marginal Distribution Bar Plots**
+- `pmf_Age.png` - Binned marginal probability of Age
+- `pmf_Fare.png` - Binned marginal probability of Fare
+- `pmf_ReactionTime.png` - Binned marginal probability of ReactionTime
+
+**Density Histograms**
+- `hist_Age.png` - Age distribution histogram
+- `hist_Fare.png` - Fare distribution histogram
+- `hist_ReactionTime.png` - ReactionTime distribution histogram
+
+**QQ-Plots for Distribution Fitting**
+- `qq_Age.png` - Age vs Normal, Log-Normal, Exponential (3-panel)
+- `qq_Fare.png` - Fare vs Normal, Log-Normal, Exponential (3-panel)
+- `qq_ReactionTime.png` - ReactionTime vs Normal, Log-Normal, Exponential (3-panel)
+
+**Binomial Distribution Analysis**
+- Binomial distribution histogram (N=1309, p=0.02)
+- Normal approximation overlay showing fit quality
+
+### Question 2 Outputs
+
+**Poisson vs Exponential Comparison**
+- Side-by-side histograms comparing Poisson samples with exponential-based counts
+- QQ-plot showing quantile alignment between the two distributions
 
 ## Limitations
 
