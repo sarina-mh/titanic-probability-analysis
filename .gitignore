@@ -1,1 +1,24 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated outputs (regenerated when notebook runs)
+outputs/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# MiMoCode
 .mimocode/
+
+# Cleanup script
+clean_notebook.py
